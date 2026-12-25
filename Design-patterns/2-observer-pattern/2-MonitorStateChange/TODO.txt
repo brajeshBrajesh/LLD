@@ -1,0 +1,37 @@
+Problem 2: Monitor State Change Notifications
+Problem statement:
+
+Design a Monitor system where a monitor evaluates conditions and maintains its current state.
+
+A monitor can have three states:
+- NORMAL
+- WARNING
+- CRITICAL
+Whenever the monitor's state changes, all registered observers should be notified.
+
+Functional requirements:
+1. A Monitor should support multiple notification observers.
+2. Observers should be able to subscribe and unsubscribe dynamically.
+3. Notify observers only when the state actually changes.
+4. Each notification should contain both oldState and newState.
+5. A newly subscribed observer should receive notifications only for future state changes.
+6. One observer's failure should not prevent other observers from receiving notifications.
+
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+
+Example execution:
+
+Monitor monitor = new Monitor();
+
+monitor.subscribe(emailObserver);
+monitor.subscribe(slackObserver);
+
+monitor.evaluate(NORMAL);    // No notification
+monitor.evaluate(WARNING);   // NORMAL -> WARNING
+monitor.evaluate(WARNING);   // No notification
+monitor.evaluate(CRITICAL);  // WARNING -> CRITICAL
+
+monitor.unsubscribe(slackObserver);
+
+monitor.evaluate(NORMAL);    // CRITICAL -> NORMAL
