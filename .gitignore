@@ -1,6 +1,7 @@
 
 # Java compiled files
 *.class
+plan.md 
 
 # IDE files
 .idea/
