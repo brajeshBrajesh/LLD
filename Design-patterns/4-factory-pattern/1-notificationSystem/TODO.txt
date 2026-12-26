@@ -1,0 +1,5 @@
+In Facory.java class we are using if-else to decide which notificaion type to choose.
+Now as a next part we will eliminate that as well since it voilated OPEN-CLOSE principle.
+
+Soln to this problem is : FactoryMethod patter,
+Here we move object selection process in subclass rather than in Facory class.
