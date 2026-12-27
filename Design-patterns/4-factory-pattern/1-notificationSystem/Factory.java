@@ -19,6 +19,7 @@ class EmailNotification implements EmailNotificationInt{
 
 class PagerdutyNotification implements WebhookNotificationInt{
     public void send(String msg){
+        webhookCentricMethod();
         System.out.println("Sending pagerduty notification "+msg);
     }
     
@@ -26,7 +27,8 @@ class PagerdutyNotification implements WebhookNotificationInt{
 
 class SlackNotification implements WebhookNotificationInt{
     public void send(String msg){
-         System.out.println("Sending SlackNotification notification "+msg);
+        webhookCentricMethod();
+        System.out.println("Sending SlackNotification notification "+msg);
     }
 
 }
