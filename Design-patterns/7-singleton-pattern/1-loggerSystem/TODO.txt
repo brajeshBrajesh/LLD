@@ -1,0 +1,3 @@
+1) Implement Double-checked locking using volatile
+2) Eager initialization
+3) Enum Singleton
