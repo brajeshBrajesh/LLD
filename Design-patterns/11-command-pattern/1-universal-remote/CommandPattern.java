@@ -25,11 +25,14 @@ class TV {
         isOn = true;
         System.out.println("TV switched ON");
     }
-
+    public boolean getCurrentState(){
+        return isOn;
+    }
     public void turnOff() {
         isOn = false;
         System.out.println("TV switched OFF");
     }
+
 }
 
 // Concrete Command
@@ -57,6 +60,21 @@ class TvOffCommand implements ICommand {
     }
 }
 
+class TnUndoCommand implements ICommand{
+    private TV tv;
+    public TnUndoCommand(TV tv){
+        this.tv = tv;
+    }
+    public void execute(){
+        if(tv.getCurrentState()){
+            tv.turnOff();
+        }
+        else{
+            tv.turnOn();
+        }
+    }
+
+}
 public class CommandPattern {
     public static void main(String[] args) {
 
@@ -68,5 +86,10 @@ public class CommandPattern {
 
         remote.setCommand(new TvOffCommand(tv));
         remote.pressButton();
+
+        remote.setCommand(new TnUndoCommand(tv));
+        remote.pressButton();
+        remote.pressButton();
     }
+
 }
