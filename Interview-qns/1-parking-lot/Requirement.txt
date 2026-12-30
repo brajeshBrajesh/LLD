@@ -1,0 +1,31 @@
+Flow
+User has a vehicle
+User enters a parking lot.
+It takes ticket.Ticket contains all relevent details: Entry time,vehicle type.
+Parking Lot also lists hourly rate of vehicle type.
+User parks vehicle in desired slot and goes away.
+User returns with ticket.
+While exiting, it return ticket.
+Rate is calculated based on vehicle type and exit time
+User pays and leaves.
+
+
+Assumptions:
+1) LLD is specific to single parking lot.
+2) Vehicle is of following types: car,bike,truck. And each have different hourly rate.
+3) Vehicle can be parked only in its desired slot
+4) Parking lot has multiple floors. And each floor can have multiple slot
+5) We are not covering payment in this LLD
+
+Entities:
+Vehicle
+Car, truck,bike
+
+Floor
+Slot
+Parking Lot
+ticket
+RateList
+
+
+
